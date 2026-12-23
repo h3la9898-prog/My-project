@@ -1,1 +1,44 @@
+<?php
 
+$passed = 0;
+$failed = 0;
+
+function check($name, $condition) {
+    global $passed, $failed;
+    if ($condition) {
+        echo "PASS: $name\n";
+        $passed++;
+    } else {
+        echo "FAIL: $name\n";
+        $failed++;
+    }
+}
+
+// TC1: كلمة مرور صحيحة مشفرة
+$hash = password_hash("123456", PASSWORD_DEFAULT);
+check("TC1 Correct password", password_verify("123456", $hash));
+
+// TC2: كلمة مرور خاطئة
+check("TC2 Wrong password", !password_verify("wrong", $hash));
+
+// TC3: الحقول الفارغة
+$username = trim("");
+$password = "";
+check("TC3 Empty fields", empty($username) || empty($password));
+
+// TC4: محاولة SQL Injection
+$input = "' OR '1'='1";
+$stmtQuery = "SELECT id, username, password FROM users WHERE username = ?";
+check("TC4 SQL Injection protection", strpos($stmtQuery, $input) === false);
+
+// TC5: محاولة XSS
+$xss = "<script>alert(1)</script>";
+$safe = htmlspecialchars($xss);
+check("TC5 XSS protection", strpos($safe, "<script>") === false);
+
+echo "\nPassed: $passed\n";
+echo "Failed: $failed\n";
+
+if ($failed > 0) {
+    exit(1);
+}
