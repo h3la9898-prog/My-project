@@ -1,0 +1,5 @@
+sonar.projectKey=h3la9898-prog_My-project
+sonar.organization=h3la9898-prog
+sonar.projectName=My-project
+sonar.sources=.
+sonar.sourceEncoding=UTF-8
